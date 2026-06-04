@@ -1,0 +1,27 @@
+{
+  "name": "AdminAccount",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Email do administrador j\u00fanior"
+    },
+    "password": {
+      "type": "string",
+      "description": "Senha de acesso (armazenada em texto \u2014 acesso restrito via RLS)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nome do administrador"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se a conta est\u00e1 ativa"
+    }
+  },
+  "required": [
+    "email",
+    "password"
+  ]
+}

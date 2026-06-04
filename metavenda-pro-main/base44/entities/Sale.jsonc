@@ -1,0 +1,106 @@
+{
+  "name": "Sale",
+  "type": "object",
+  "properties": {
+    "storeId": {
+      "type": "string",
+      "description": "ID da loja"
+    },
+    "storeName": {
+      "type": "string",
+      "description": "Nome da loja (denormalizado)"
+    },
+    "sellerName": {
+      "type": "string",
+      "description": "Nome do vendedor"
+    },
+    "clientName": {
+      "type": "string",
+      "description": "Nome do cliente"
+    },
+    "limitReleased": {
+      "type": "number",
+      "description": "Valor de limite liberado para o cliente"
+    },
+    "amountUsed": {
+      "type": "number",
+      "description": "Valor utilizado pelo cliente na compra do dia"
+    },
+    "saleDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora do registro da venda"
+    }
+  },
+  "required": [
+    "storeId",
+    "storeName",
+    "sellerName",
+    "clientName",
+    "limitReleased",
+    "amountUsed",
+    "saleDate"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    }
+  }
+}

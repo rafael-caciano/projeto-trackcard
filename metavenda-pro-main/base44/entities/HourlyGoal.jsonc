@@ -1,0 +1,102 @@
+{
+  "name": "HourlyGoal",
+  "type": "object",
+  "properties": {
+    "storeId": {
+      "type": "string",
+      "description": "ID da loja"
+    },
+    "storeName": {
+      "type": "string",
+      "description": "Nome da loja (denormalizado para facilitar queries)"
+    },
+    "hour": {
+      "type": "integer",
+      "description": "Hora do dia (0-23)"
+    },
+    "quantity": {
+      "type": "integer",
+      "description": "Meta de quantidade de cart\u00f5es para essa hora"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data inicial de vig\u00eancia da meta"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data final de vig\u00eancia da meta"
+    }
+  },
+  "required": [
+    "storeId",
+    "storeName",
+    "hour",
+    "quantity",
+    "startDate",
+    "endDate"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    }
+  }
+}

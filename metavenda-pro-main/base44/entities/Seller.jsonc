@@ -1,0 +1,90 @@
+{
+  "name": "Seller",
+  "type": "object",
+  "properties": {
+    "storeId": {
+      "type": "string",
+      "description": "ID da loja"
+    },
+    "storeName": {
+      "type": "string",
+      "description": "Nome da loja (denormalizado)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nome do vendedor"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se o vendedor est\u00e1 ativo"
+    }
+  },
+  "required": [
+    "storeId",
+    "storeName",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.storeId": "{{user.data.storeId}}",
+          "user_condition": {
+            "role": "store"
+          }
+        }
+      ]
+    }
+  }
+}
